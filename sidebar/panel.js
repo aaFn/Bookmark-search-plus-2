@@ -6444,7 +6444,8 @@ async function menuOpen (selection, mode) {
 		let a_tabs = await browser.tabs.query({windowId: myWindowId, active: true});
 		openerTabId = a_tabs[0].id;
 	  }
-	  for (let i=0 ; i<len ; i++) {
+//	  for (let i=0 ; i<len ; i++) {
+	  for (let i=len-1 ; i>=0 ; i--) {
 		// Get anchor href
 		href = cells[i].firstElementChild.href;
 		if ((href != undefined) && (href.length > 0)) {
@@ -6524,10 +6525,11 @@ function menuOpenAllInTabs (BN_id, is_shiftKey) {
 		browser.tabs.query({windowId: myWindowId, active: true})
 		.then (
 		  function (a_tabs) {
+			let openerTabId = a_tabs[0].id;
 			for (let i=len-1 ; i>=0 ; i--) {
 			  node = children[i];
 			  if (node.type == "bookmark") {
-				browser.tabs.create({url: node.url, openerTabId: a_tabs[0].id});
+				browser.tabs.create({url: node.url, openerTabId: openerTabId});
 			  }
 			}
 		  }
