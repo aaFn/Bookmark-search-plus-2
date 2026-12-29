@@ -3,6 +3,10 @@ Release notes:
 (North Americans: The dates in the following list are in format DD/MM/YYYY.)
 
 Please find here the release notes, TODO's, and some limitations I know of today.
+- 2.0.141 29/12/2026 Improvements
+    - Corrected an inversion of tab creation when opening multiple bookmarks as new tabs in the current window,
+      to fully respect the order of selected bookmarks and create the new tabs in the same order.
+      (note: this problem does not occur when opening in a new window)
 - 2.0.140 13/11/2026 Improvements
     - Still some disorder when book-marking multiple selected tabs, changed the code forcing serialization with async/await
       to fully respect the order of selected tabs and insert the new bookmarks in the same order.
